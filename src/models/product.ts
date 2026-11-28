@@ -7,7 +7,8 @@ const Product = sequelize.define(
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
-      allowNull: false,
+          allowNull: false,
+      autoIncrement:true
     },
     name: {
       type: DataTypes.STRING,
@@ -67,5 +68,10 @@ const Product = sequelize.define(
           allowNull: false
       }
   },
-  {},
+    {
+        tableName: "products",
+      timestamps: true
+  },
 );
+
+export default Product;

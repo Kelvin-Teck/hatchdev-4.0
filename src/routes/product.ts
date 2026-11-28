@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express'
 import { firstMiddleware, secondMiddleware } from '../middlewares/index.js';
+import Product from '../models/product.js';
 
 const router = express.Router();
 
@@ -184,31 +185,33 @@ router.get("/user", (req: Request, res: Response) => {
   res.status(200).json({ message: "Users retrieved successfully" });
 });
 
-router.get("/products", (req: Request, res: Response) => {
+router.get("/products", async (req: Request, res: Response) => {
   const category = req.query.category;
   const minPrice = Number(req.query.minPrice);
   const maxPrice = Number(req.query.maxPrice);
 
-  if (minPrice && maxPrice) {
-    const pricedProducts = products.filter(
-      (p) => p.price >= minPrice && p.price <= maxPrice,
-    ).sort((a, b) => a.price - b.price);
-    res
-      .status(200)
-      .json({
-        message: "Priced products retrieved successfully",
-        data: pricedProducts,
-      });
-  }
+//   if (minPrice && maxPrice) {
+//     const pricedProducts = products.filter(
+//       (p) => p.price >= minPrice && p.price <= maxPrice,
+//     ).sort((a, b) => a.price - b.price);
+//     res
+//       .status(200)
+//       .json({
+//         message: "Priced products retrieved successfully",
+//         data: pricedProducts,
+//       });
+//   }
 
-  if (category) {
-    const productByCategories = products.filter((p) => p.category === category);
+//   if (category) {
+//     const productByCategories = products.filter((p) => p.category === category);
 
-    res.status(200).json({
-      message: `products with category --- ${category} retrieved successfull`,
-      data: productByCategories,
-    });
-  }
+//     res.status(200).json({
+//       message: `products with category --- ${category} retrieved successfull`,
+//       data: productByCategories,
+//     });
+//     }
+    
+    const products =  await Product.findAll()
 
   res
     .status(200)
@@ -229,13 +232,12 @@ router.get("/product/:id", (req: Request, res: Response) => {
 });
 
 
-router.post("/product", (req:Request, res:Response ) => {
+router.post("/product", async  (req:Request, res:Response ) => {
   const newProduct = req.body
     
-  const totalProducts =  [...products, newProduct]
+   await Product.create(newProduct)
 
-   res.status(201).json({message: "product added successfully", data: totalProducts})
-
+   res.status(201).json({message: "product added successfully"})
 
 })
 

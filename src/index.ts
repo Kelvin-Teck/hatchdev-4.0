@@ -18,6 +18,7 @@ app.listen(5000, async  () => {
     
   try {
     await sequelize.authenticate()
+    await sequelize.sync()
     console.log("Database connection successfully established")
   } catch (error:any) {
     console.log("There was an error connecting to the database" + error.message)
