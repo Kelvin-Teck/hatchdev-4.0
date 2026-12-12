@@ -4,6 +4,7 @@ import { logger} from "./middlewares/index.js"
 import { sequelize } from "./config/db.js";
 import productRoutes from "./routes/product.js"
 import authRoutes from './routes/auth.js'
+import taskRoutes from './routes/task.js'
 
 const app = express();
 
@@ -11,8 +12,9 @@ app.use(express.json())
 
 app.use(logger)
 
-app.use("/api/", productRoutes)
-app.use("/api/", authRoutes)
+app.use("/api/product/", productRoutes)
+app.use("/api/auth", authRoutes)
+app.use("/api/task", taskRoutes)
 
 
 
